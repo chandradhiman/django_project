@@ -15,3 +15,15 @@ My first Django project built while learning Python and Django.
 - Python
 - Django
 - SQLite
+
+update -- 
+✓ Blog Posts
+✓ Detail Page
+✓ Categories
+⬜ Search
+⬜ Edit Posts
+⬜ Delete Posts
+⬜ Login
+⬜ Registration
+⬜ Comments
+⬜ Deploy Online
