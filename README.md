@@ -17,13 +17,15 @@ My first Django project built while learning Python and Django.
 - SQLite
 
 update -- 
-✓ Blog Posts
-✓ Detail Page
+✓ Django Project
+✓ Admin Panel
+✓ SQLite Database
+✓ Posts Model
 ✓ Categories
-⬜ Search
-⬜ Edit Posts
-⬜ Delete Posts
-⬜ Login
-⬜ Registration
-⬜ Comments
-⬜ Deploy Online
+✓ Search
+✓ Category Navigation
+✓ Create Post Form
+✓ Post Detail Page
+✓ Comments Model
+✓ Comments Display
+✓ GitHub Repository
