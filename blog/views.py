@@ -1,21 +1,72 @@
+from xml.etree.ElementTree import Comment
+
 from django.shortcuts import render
-from django.http import HttpResponse
-from .models import Post
-# Create your views here.
-#def home(request):
-    #return render(request, 'home.html')
+from django.shortcuts import redirect 
+from .models import Post, Comment
+from .forms import PostForm
 
 def home(request):
-    #return HttpResponse("Hello, from my first Django view!")
-    #return render(request, 'home.html')
     posts = Post.objects.all()
 
-    output = ""
+    search_query = request.GET.get('q')
 
-    for post in posts:
-        output += f"""
-        <h2>{post.title}</h2>
-        <p>{post.content}</p>
-        <p>Author: {post.author}</p>"""
-    #return HttpResponse(output)
-    return render(request, 'home.html', {'posts': posts})
+    if search_query:
+        posts = Post.objects.filter(
+            title__icontains=search_query
+        )
+
+    categories = Post.objects.values_list(
+        'category',
+        flat=True
+    ).distinct()
+
+    return render(
+        request,
+        'home.html',
+        {
+            'posts': posts,
+            'categories': categories
+        }
+    )
+def post_detail(request, post_id):
+    post = Post.objects.get(id=post_id)
+
+    comments = Comment.objects.filter(post=post)
+
+    return render(
+        request,
+        'post_detail.html',
+        {
+            'post': post,
+            'comments': comments
+        }
+    )
+
+def category_posts(request, category_name):
+    posts = Post.objects.filter(category=category_name)
+
+    categories = Post.objects.values_list(
+        'category',
+        flat=True
+    ).distinct()
+
+    return render(
+        request,
+        'home.html',
+        {
+            'posts': posts,
+            'categories': categories
+        }
+    )
+def create_post(request):
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    else:
+        form = PostForm()
+
+    return render(
+        request, 'create_post.html', {'form': form}
+        )

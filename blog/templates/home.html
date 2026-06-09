@@ -1,15 +1,100 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My First Django Site</title>
+    <title>My Django Blog</title>
+
+    <style>
+        body {
+            max-width: 800px;
+            margin: 40px auto;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .post {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        select {
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        nav {
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin-right: 10px;
+    font-weight: bold;
+}
+    </style>
 </head>
 <body>
-    <h1>Welcome to my website!</h1>
-    #<p>I built this using Python and Django.</p>
-    {% for post in posts %}
-        <h2>{{ post.title }}</h2>
-        <p>{{ post.content }}</p>
-        <p> Author: {{post.author}}</p>
+    <nav>
+    <a href="/">Home</a> |
+    <a href="/create/">Create Post</a> |
+
+    {% for category in categories %}
+        <a href="/category/{{ category }}/">
+            {{ category }}
+        </a> |
     {% endfor %}
+</nav>
+
+<hr>
+    <h1>Welcome to my website!</h1>
+    <p>I built this using Python and Django.</p>
+    <from method ="GET">
+        <input type ="text" name ="q" placeholder="Search posts..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </from>
+
+    <br>
+
+    <h2>Categories</h2>
+
+    <select onchange="window.location.href=this.value">
+        <option value="/">All Categories</option>
+
+        {% for category in categories %}
+            <option value="/category/{{ category }}/">
+                {{ category }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <hr>
+
+    {% for post in posts %}
+
+    <div class="post">
+
+        <h2>
+            <a href="{% url 'post_detail' post.id %}">
+                {{ post.title }}
+            </a>
+        </h2>
+
+        <p>{{ post.content }}</p>
+
+        <p><strong>Category:</strong> {{ post.category }}</p>
+
+        <p><strong>Author:</strong> {{ post.author }}</p>
+
+    </div>
+
+    {% endfor %}
+
 </body>
 </html>

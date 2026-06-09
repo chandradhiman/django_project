@@ -1,0 +1,30 @@
+<html>
+
+<style>
+body {
+    max-width: 800px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1 {
+    text-align: center;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<body>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>   
+    <p>Author: {{ post.author }}</p>
+    <a href = "/">Back to Home</a>
+</body>
+</html>
